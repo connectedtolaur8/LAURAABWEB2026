@@ -348,6 +348,7 @@ body {
             <img src="img/ACH-01.png" alt="">
             <img src="img/ACH-02.png" alt="">
             <img src="img/ACH-03.png" alt="">
+            <img src="img/ACH-04.png" alt="">
           </figure>
 
           <figure class="vs-slide"
@@ -519,8 +520,8 @@ body {
     return el;
   }
 
-  function goToFigure(idx) {
-    goTo((idx === 0) ? 0 : starts[idx] - 0.5);
+   function goToFigure(idx) {
+    goTo(starts[idx]);
   }
 
   function setStep(idx) {
@@ -566,7 +567,7 @@ body {
 
     var eff = 0;
     for (var k = 1; k < figCount; k++) {
-      if (pos >= starts[k] - 0.5) eff = k;
+      if (pos >= starts[k] - 0.2) eff = k;
     }
     setStep(eff);
   }
