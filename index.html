@@ -1,14 +1,653 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Under Construction</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laura Abry | Portfolio</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Medium';
+  src: url('fonts/IBMPlexSans-Medium.woff') format('woff');
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: black;
+  --accent: rgba(255, 255, 255, 0.4);
+  --frame-w: min(25vw);
+  --frame-h: min(66vh);
+  --mini-w: 13vw;
+  --mini-h: 33vh;
+  --gap: 26px;
+  --ls: 0.08em;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'IBM Plex Sans', Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: var(--ls);
+}
+
+.alinea { text-indent: 2em; }
+
+.vs-frame-caption,
+.vs-mini-caption { white-space: pre-line; }
+
+.vs-section {
+  position: relative;
+  height: 500vh;
+}
+
+.vs-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.vs-topbar-title {
+  position: absolute;
+  top: 36px;
+  left: 40px;
+  z-index: 10;
+  color: white;
+  font-size: 10px;
+  letter-spacing: var(--ls);
+  cursor: pointer;
+}
+
+.vs-topbar-title-about {
+  position: absolute;
+  top: 36px;
+  right: 40px;
+  z-index: 10;
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: var(--ls);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.vs-topbar-title-about:hover { color: #fff; }
+
+.vs-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--frame-w);
+  z-index: 5;
+}
+
+.vs-frame-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.vs-step-num,
+.vs-step-name {
+  color: white;
+  font-size: 10px;
+  letter-spacing: var(--ls);
+  text-transform: uppercase;
+}
+
+.vs-frame {
+  width: 100%;
+  height: var(--frame-h);
+  overflow: hidden;
+  background: #521212;
+}
+
+.vs-slides {
+  display: flex;
+  height: 100%;
+  will-change: transform;
+}
+
+.vs-slide {
+  flex: 0 0 var(--frame-w);
+  width: var(--frame-w);
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.vs-slide img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.vs-frame-caption {
+  margin-top: 14px;
+  color: #fff;
+  font-size: clamp(10px, 1vw, 10px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: var(--ls);
+  text-align: center;
+  min-height: 3em;
+}
+
+.vs-side {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.vs-side--left  { right: calc(50% + var(--frame-w) / 2 + var(--gap)); }
+.vs-side--right { left:  calc(50% + var(--frame-w) / 2 + var(--gap)); }
+
+.vs-mini {
+  flex: 0 0 var(--mini-w);
+  width: var(--mini-w);
+  min-width: 0;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.vs-mini-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--accent);
+  font-size: 8px;
+  letter-spacing: var(--ls);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  min-width: 0;
+  height: 1.2em;
+  overflow: hidden;
+}
+
+.vs-mini-head span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vs-mini-media {
+  position: relative;
+  height: var(--mini-h);
+  overflow: hidden;
+  background: #521212;
+}
+
+.vs-mini-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.4) saturate(0.7);
+}
+
+.vs-mini-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.vs-mini-caption {
+  margin-top: 12px;
+  height: 10em;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 8px;
+  line-height: 1.6;
+  letter-spacing: var(--ls);
+  text-align: center;
+}
+
+.vs-skip {
+  position: absolute;
+  right: 40px;
+  bottom: 32px;
+  z-index: 10;
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: var(--ls);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.vs-credits {
+  position: absolute;
+  left: 40px;
+  bottom: 32px;
+  z-index: 10;
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: var(--ls);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.vs-skip:hover   { color: #fff; }
+.vs-credits:hover { color: #fff; }
+
+.vs-overlay {
+  position: absolute;
+  z-index: 20;
+  display: none;
+  width: 300px;
+  padding: 20px;
+  background: black;
+  color: white;
+  font-size: 10px;
+  line-height: 1.8;
+  letter-spacing: var(--ls);
+}
+
+.vs-overlay a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vs-overlay.is-open { display: block; }
+
+.vs-overlay--credits { left: 40px;  bottom: 70px; }
+.vs-overlay--about   { right: 40px; top: 70px; }
+
+@media (max-width: 700px) {
+
+  :root {
+    --frame-w: 66vw;
+    --frame-h: 40vh;
+    --mini-w: 15vw;
+    --mini-h: 25vh;
+    --gap: 12px;
+  }
+
+  .vs-overlay {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 70vw;
+  }
+
+  .vs-side .vs-mini { display: none; }
+  .vs-side--left  .vs-mini:last-child  { display: block; }
+  .vs-side--right .vs-mini:first-child { display: block; }
+
+  .vs-side .vs-mini-caption { display: none; }
+
+  .vs-side--left  .vs-mini:last-child .vs-mini-head span:first-child { display: none; }
+  .vs-side--left  .vs-mini:last-child .vs-mini-head { justify-content: flex-start; }
+
+  .vs-side--right .vs-mini:first-child .vs-mini-head span:last-child { display: none; }
+  .vs-side--right .vs-mini:first-child .vs-mini-head { justify-content: flex-start; }
+
+}
+
+</style>
 </head>
 <body>
-    <div class="centered">
-        <h9>Under Construction</h9>
+
+<section class="vs-section" id="vs-section">
+
+  <div class="vs-stage">
+
+    <p class="vs-topbar-title" id="vs-topbar-title">LAURA ABRY | GRAPHIC DESIGN</p>
+    <p class="vs-topbar-title-about" id="vs-about">About ↓</p>
+
+    <div class="vs-side vs-side--left" id="vs-left"></div>
+
+    <div class="vs-center">
+
+      <div class="vs-frame-head">
+        <p class="vs-step-num" id="vs-num"></p>
+        <p class="vs-step-name" id="vs-name"></p>
+      </div>
+
+      <div class="vs-frame" id="vs-frame">
+        <div class="vs-slides" id="vs-slides">
+
+          <figure class="vs-slide"
+                  data-num="01" data-name="Panache! 10 years album"
+                  data-caption="Graphic design of the vinyl record, sleeve, inner sleeve, label and&nbsp;8&nbsp;pages booklet for the music band (30&nbsp;x&nbsp;30&nbsp;cm)">
+            <img src="img/PAN-01.png" alt="">
+            <img src="img/PAN-02.png" alt="">
+            <img src="img/PAN-03.png" alt="">
+            <img src="img/PAN-04.png" alt="">
+          </figure>
+
+          <figure class="vs-slide"
+                  data-num="02" data-name="*Achille* short film"
+                  data-caption="Graphic design for Achille short film poster and title design for opening-closing credits (4:3)">
+            <img src="img/ACH-01.png" alt="">
+            <img src="img/ACH-02.png" alt="">
+            <img src="img/ACH-03.png" alt="">
+          </figure>
+
+          <figure class="vs-slide"
+                  data-num="03" data-name="Anna Majidson's *Lode* album"
+                  data-caption="Graphic design and painting of the vinyl record, sleeve, label, 3&nbsp;digitals singles formats and instagram stories for the music artist (30&nbsp;x&nbsp;30&nbsp;cm)">
+            <img src="img/LODE-00.png" alt="">
+            <img src="img/LODE-01.png" alt="">
+            <img src="img/LODE-02.png" alt="">
+            <img src="img/LODE-03.png" alt="">
+            <img src="img/LODE-04.png" alt="">
+          </figure>
+
+          <figure class="vs-slide"
+                  data-num="04" data-name="Achille Productions"
+                  data-caption="Logo design for Achille Productions">
+            <img src="img/ACHP-01.png" alt="">
+          </figure>
+
+          <figure class="vs-slide"
+                  data-num="05" data-name="Divinum Handcrafted Jewelry"
+                  data-caption="Logo design for Divinum Handcrafted Jewelry">
+            <img src="img/DIV-01.png" alt="">
+          </figure>
+
+          <figure class="vs-slide"
+                  data-num="06" data-name="Shero by EllesVMH"
+                  data-caption="UI design for desktop and mobile for the LVMH Group’s new gender equality program platform">
+            <img src="img/LV-01.png" alt="">
+            <img src="img/LV-02.png" alt="">
+            <img src="img/LV-03.png" alt="">
+          </figure>
+
+          <figure class="vs-slide"
+                  data-num="07" data-name="*Géographie verticale...* publication"
+                  data-caption="Writing, graphic design, printing and binding of&nbsp;personal master's thesis publication (12&nbsp;x&nbsp;18&nbsp;cm)">
+            <img src="img/THE-00.png" alt="">
+            <img src="img/THE-01.png" alt="">
+            <img src="img/THE-02.png" alt="">
+            <img src="img/THE-03.png" alt="">
+            <img src="img/THE-04.png" alt="">
+          </figure>
+
+          <figure class="vs-slide"
+                  data-num="08" data-name="*Hybrids tactics* research"
+                  data-caption="Graphic design, photogrammetry for personal research poster (A0 size) and image generation, collection (RunwayML), printing and binding for tabloid format (41&nbsp;x&nbsp;29&nbsp;cm)">
+            <img src="img/UNK-01.png" alt="">
+            <img src="img/HYB-00.png" alt="">
+            <img src="img/HYB-01.png" alt="">
+            <img src="img/HYB-02.png" alt="">
+            <img src="img/HYB-03.png" alt="">
+          </figure>
+
+          <figure class="vs-slide"
+                  data-num="9" data-name="*Aucune poule...* publication"
+                  data-caption="Graphic design, printing and binding of&nbsp;Pierre&nbsp;Boyer master's thesis publication (14&nbsp;x&nbsp;18&nbsp;cm)">
+            <img src="img/AUC-01.png" alt="">
+            <img src="img/AUC-02.png" alt="">
+            <img src="img/AUC-03.png" alt="">
+          </figure>
+
+          <figure class="vs-slide"
+                  data-num="10" data-name="Polly and Bruce's *Acid Love* album"
+                  data-caption="Graphic design of the vinyl and CD record, sleeve, inner sleeve, label and&nbsp;8&nbsp;front and back cover photographs for the music band (30&nbsp;x&nbsp;30&nbsp;cm and 12&nbsp;x&nbsp;12&nbsp;cm)">
+            <img src="img/PB-01.png" alt="">
+            <img src="img/PB-02.png" alt="">
+            <img src="img/PB-03.png" alt="">
+          </figure>
+
+          <figure class="vs-slide"
+                  data-num="11" data-name="*Deuxième rencontre* publication"
+                  data-caption="Graphic design, printing and binding for the&nbsp;poetry collection by&nbsp;Killian Vaing&nbsp;(18&nbsp;x&nbsp;20&nbsp;cm)">
+            <img src="img/DR-01.png" alt="">
+            <img src="img/DR-02.png" alt="">
+            <img src="img/DR-03.png" alt="">
+          </figure>
+
+          <figure class="vs-slide"
+                  data-num="12" data-name="Colmar Book Festival"
+                  data-caption="Graphic design (triptych, poster, flyers, flags) and creative coding (Processing) reacting on virtual reality for 31st&nbsp;Colmar Book Festival in Alsace, France">
+            <img src="img/FLC-01.png" alt="">
+            <img src="img/FLC-02.png" alt="">
+            <img src="img/FLC-03.png" alt="">
+          </figure>
+
+          <figure class="vs-slide"
+                  data-num="13" data-name="Wildhout"
+                  data-caption="Website visuals and map design for the Dutch Design Week project by Atelier NL in Eindhoven (NL)">
+            <img src="img/WOOD-01.png" alt="">
+            <img src="img/WOOD-02.png" alt="">
+            <img src="img/WOOD-03.png" alt="">
+          </figure>
+
+        </div>
+      </div>
+
+      <p class="vs-frame-caption" id="vs-caption"></p>
+
     </div>
+
+    <div class="vs-side vs-side--right" id="vs-right"></div>
+
+    <a class="vs-skip" href="#" id="vs-skip">Back to top ↑</a>
+    <a class="vs-credits" href="#" id="vs-credits">Credits ↑</a>
+
+    <div class="vs-overlay vs-overlay--credits" id="vs-overlay-credits">
+      <p class="alinea">Website coded by myself and updated in December 2026. All photographs are protected by my copyright unless otherwise stated. <br>Type in use: IBM Plex Sans (Mike Abbink, Bold&nbsp;Monday).</p>
+    </div>
+
+    <div class="vs-overlay vs-overlay--about" id="vs-overlay-about">
+      <p class="alinea">☞ Graphic designer, alumni of the Graphic Communication program at <a href="https://www.hear.fr/" target="_blank">HEAR</a>, specialising in both print and digital media. Keen interest in editorial design and typography, but also explore the possibilities offered by digital tools and their influence on contemporary graphic forms. </p> <br>
+      <p class="alinea"> ✎ Experiences<br>
+        2018: Graphic design at StudioQuatreDeuxDeux<br>
+        2019: Graphic design at Studio HeyHeyDeHaas (Eindhoven, NL)<br>
+        2019-2022: Graphic design freelance<br>
+        2022-2025: Art direction at Studio L'Éclaireur <br>
+        Since 2025: Graphic design freelance <br><br>
+      </p>
+      <p class="alinea"> ☺ Available for new projects, in&nbsp;France or&nbsp;elsewhere. </p>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+(function () {
+  var section  = document.getElementById('vs-section');
+  var frameEl  = document.getElementById('vs-frame');
+  var track    = document.getElementById('vs-slides');
+  var figures  = track.querySelectorAll('.vs-slide');
+  var leftCol  = document.getElementById('vs-left');
+  var rightCol = document.getElementById('vs-right');
+  var numEl    = document.getElementById('vs-num');
+  var nameEl   = document.getElementById('vs-name');
+  var capEl    = document.getElementById('vs-caption');
+  var skip     = document.getElementById('vs-skip');
+
+  var figCount = figures.length;
+
+  var figImgs = [];
+  var starts  = [];
+  var totalImgs = 0;
+  for (var f = 0; f < figCount; f++) {
+    var list = figures[f].querySelectorAll('img');
+    figImgs.push(list);
+    starts.push(totalImgs);
+    totalImgs += list.length;
+  }
+
+  var currentFig = -1;
+  var currentPos = 0;
+  var ticking = false;
+
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+
+  section.style.height = (totalImgs * 100) + 'vh';
+
+  function buildMini(slide, idx) {
+    var el = document.createElement('div');
+    el.className = 'vs-mini';
+    el.innerHTML =
+      '<p class="vs-mini-head"><span>' + slide.getAttribute('data-num') +
+      '</span><span>' + slide.getAttribute('data-name') + '</span></p>' +
+      '<div class="vs-mini-media"><img src="' +
+      slide.querySelector('img').getAttribute('src') + '" alt=""></div>' +
+      '<p class="vs-mini-caption">' +
+      (slide.getAttribute('data-caption') || '') + '</p>';
+    el.addEventListener('click', function () { goToFigure(idx); });
+    return el;
+  }
+
+  function goToFigure(idx) {
+    goTo((idx === 0) ? 0 : starts[idx] - 0.5);
+  }
+
+  function setStep(idx) {
+    if (idx === currentFig) return;
+    currentFig = idx;
+
+    numEl.textContent = figures[idx].getAttribute('data-num');
+    nameEl.textContent = figures[idx].getAttribute('data-name');
+    capEl.textContent = figures[idx].getAttribute('data-caption');
+
+    leftCol.innerHTML  = '';
+    rightCol.innerHTML = '';
+    for (var i = 0; i < idx; i++)             leftCol.appendChild(buildMini(figures[i], i));
+    for (var j = idx + 1; j < figCount; j++)  rightCol.appendChild(buildMini(figures[j], j));
+  }
+
+  function update() {
+    var vh = window.innerHeight;
+    var rect = section.getBoundingClientRect();
+    var scrollable = section.offsetHeight - vh;
+    if (scrollable <= 0) return;
+    var p = Math.min(1, Math.max(0, -rect.top / scrollable));
+
+    var pos = p * totalImgs;
+    currentPos = pos;
+
+    var fw = frameEl.clientWidth;
+
+    var u = 0;
+    for (var m = 1; m < figCount; m++) {
+      if (pos < starts[m] - 1) break;
+      u = (m - 1) + clamp(pos - (starts[m] - 1), 0, 1);
+    }
+    track.style.transform = 'translateX(' + (-u * fw) + 'px)';
+
+    for (var a = 0; a < figCount; a++) {
+      var list = figImgs[a];
+      for (var j = 0; j < list.length; j++) {
+        var x = (j === 0) ? 0 : (1 - clamp(pos - (starts[a] + j - 1), 0, 1)) * 100;
+        list[j].style.transform = 'translateX(' + x + '%)';
+      }
+    }
+
+    var eff = 0;
+    for (var k = 1; k < figCount; k++) {
+      if (pos >= starts[k] - 0.5) eff = k;
+    }
+    setStep(eff);
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(function () { update(); ticking = false; });
+    }
+  }
+
+  function goTo(screen) {
+    screen = clamp(screen, 0, totalImgs);
+    var scrollable = section.offsetHeight - window.innerHeight;
+    window.scrollTo({
+      top: section.offsetTop + (screen / totalImgs) * scrollable,
+      behavior: 'smooth'
+    });
+  }
+
+  window.addEventListener('keydown', function (e) {
+    var rect = section.getBoundingClientRect();
+    var inView = rect.top <= 0 && rect.bottom >= window.innerHeight;
+    if (!inView) return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); goTo(Math.round(currentPos) + 1); }
+    if (e.key === 'ArrowUp'   || e.key === 'PageUp')   { e.preventDefault(); goTo(Math.round(currentPos) - 1); }
+  });
+
+  var isMobile = window.matchMedia('(max-width: 700px)');
+
+  function skipTarget() {
+    if (isMobile.matches) return { top: 0 };
+    return { top: section.offsetTop };
+  }
+
+  function refreshSkipLabel() {
+    skip.textContent = isMobile.matches ? '↑ Back to top' : '← Back to start';
+  }
+
+  skip.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo(Object.assign({ behavior: 'smooth' }, skipTarget()));
+  });
+
+  window.addEventListener('resize', refreshSkipLabel);
+  refreshSkipLabel();
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', onScroll);
+  update();
+
+  var creditsBtn = document.getElementById('vs-credits');
+  var aboutBtn   = document.getElementById('vs-about');
+  var ovCredits  = document.getElementById('vs-overlay-credits');
+  var ovAbout    = document.getElementById('vs-overlay-about');
+
+  function bindOverlay(btn, ov) {
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = ov.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open);
+    });
+  }
+
+  bindOverlay(creditsBtn, ovCredits);
+  bindOverlay(aboutBtn, ovAbout);
+
+  var topTitle = document.getElementById('vs-topbar-title');
+  topTitle.addEventListener('click', function () {
+    window.scrollTo({ top: section.offsetTop, behavior: 'smooth' });
+  });
+
+   document.addEventListener('dragstart', function (e) {
+    if (e.target.tagName === 'IMG') e.preventDefault();
+  });
+
+  document.addEventListener('contextmenu', function (e) {
+    if (e.target.tagName === 'IMG') e.preventDefault();
+  });
+
+})();
+</script>
+
 </body>
 </html>
