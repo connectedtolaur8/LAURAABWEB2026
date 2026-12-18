@@ -22,7 +22,6 @@ img { -webkit-user-drag: none; user-select: none; }
   --bg: black;
   --accent: rgba(255, 255, 255, 0.4);
   --frame-w: min(25vw);
-  --frame-h: 66vh;
   --ls: 0.08em;
 }
 
@@ -40,6 +39,8 @@ body {
 
 .alinea { text-indent: 2em; }
 .vs-big { font-size: 11px; line-height: 1.6; }
+
+.t-mobile { display: none; }
 
 .topbar-title,
 .topbar-about,
@@ -59,7 +60,6 @@ body {
 .bottombar-credits:hover,
 .bottombar-skip:hover { color: #fff; }
 
-
 .overlay {
   position: fixed;
   z-index: 50;
@@ -76,7 +76,6 @@ body {
 .overlay.is-open { display: block; }
 .overlay--credits { right: 40px; bottom: 70px; }
 .overlay--about   { right: 40px; top: 70px; }
-
 
 .stage { position: fixed; inset: 0; }
 
@@ -104,7 +103,7 @@ body {
 
 .item-media {
   width: 100%;
-  aspect-ratio: 3 / 4; 
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   background: black;
 }
@@ -129,7 +128,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 44;
-  background: rgba(0, 0, 0, .55);
+  background: rgba(0, 0, 0, .8);
   opacity: 0;
   pointer-events: none;
   transition: opacity .4s ease;
@@ -137,23 +136,21 @@ body {
 .backdrop.open { opacity: 1; pointer-events: auto; }
 
 .panel {
- position: fixed;
+  position: fixed;
   z-index: 45;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -46%);
-  max-width: 92vw;             
-  height: min(80vh, 720px);      
+  max-width: 92vw;
+  height: min(80vh, 720px);
   background: black;
   overflow-y: auto;
-  scrollbar-width: none;        
-  -ms-overflow-style: none;     
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   opacity: 0;
   pointer-events: none;
   transition: opacity .4s ease, transform .4s cubic-bezier(.65, 0, .35, 1);
 }
-
-
 .panel::-webkit-scrollbar { display: none; }
 .panel.open {
   opacity: 1;
@@ -162,52 +159,57 @@ body {
 }
 .panel img { display: block; width: 100%; }
 
-/* ============================================================
-   TABLETTE + MOBILE (<= 1024px) : carrousel VERTICAL.
-   ============================================================ */
-
+/* TABLETTE + MOBILE (<= 1024px) */
 @media (max-width: 1024px) {
-  :root { --frame-w: 56vw; --frame-h: 38vh; }
+  :root { --frame-w: 56vw; }
 
   .item-caption {
-    height: 6em;     
+    height: 6em;
     overflow: hidden;
   }
 
   .panel { width: 62vw; height: 66vh; }
 }
 
-/* ============================================================
-   MOBILE (<= 700px) : resserrage supplémentaire.
-   ============================================================ */
-
+/* MOBILE (<= 700px) */
 @media (max-width: 700px) {
-  :root { --frame-w: 66vw; --frame-h: 34vh; }
+  :root { --frame-w: 66vw; }
 
-  .topbar-title, .topbar-about { top: 24px; }
-  .topbar-title { left: 24px; }
-  .topbar-about { right: 24px; }
-  .bottombar-credits { right: 24px; bottom: 24px; }
-  .bottombar-skip { left: 24px; bottom: 24px; }
+  .topbar-title, .topbar-about, .bottombar-credits, .bottombar-skip {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  .topbar-title      { top: 24px; left: 12px; }
+  .topbar-about      { top: 24px; right: 12px; }
+  .bottombar-credits { bottom: 24px; right: 12px; }
+  .bottombar-skip    { bottom: 24px; left: 12px; }
 
   .overlay { width: 70vw; }
   .overlay--credits, .overlay--about { right: 50%; transform: translateX(50%); }
-  .panel { width: 78vw; height: 62vh; }
+
+  .panel { width: 58vw; height: 52vh; }
+
+  .t-desktop { display: none; }
+  .t-mobile  { display: inline; }
 }
 </style>
 </head>
 <body>
 
 <p class="topbar-title" id="topbar-title">LAURA ABRY | GRAPHIC DESIGN</p>
-<p class="topbar-about" id="about-btn" aria-expanded="false">About ↓</p>
+<p class="topbar-about" id="about-btn" aria-expanded="false">
+  <span class="t-desktop">About ↓</span><span class="t-mobile"> About ↑</span>
+</p>
 
 <div class="stage" id="stage"></div>
 
 <p class="bottombar-credits" id="credits-btn" aria-expanded="false">Credits ↑</p>
-<p class="bottombar-skip" id="skip-btn">Back to top ↑</p>
+<p class="bottombar-skip" id="skip-btn">
+  <span class="t-desktop">Back to top ↑</span><span class="t-mobile">Back to top →</span>
+</p>
 
 <div class="overlay overlay--credits" id="overlay-credits">
-  <p class="alinea"><span class="vs-big">✄</span> Website coded by myself and updated in December 2026. All photographs are protected by my copyright unless otherwise stated. <br>Type in use: IBM Plex Sans (Mike Abbink, Bold&nbsp;Monday).</p>
+  <p class="alinea"><span class="vs-big">✄</span> Website coded by myself and updated in December 2026 with a selection of projects. All photographs are protected by my copyright unless otherwise stated. <br>Type in use: IBM Plex Sans (Mike Abbink, Bold&nbsp;Monday).</p>
 </div>
 
 <div class="overlay overlay--about" id="overlay-about">
@@ -230,7 +232,6 @@ body {
 <div class="panel" id="panel"></div>
 
 <script>
-
 var PROJECTS = [
   { num: '01', name: 'Panache! 10 years album',
     caption: 'Graphic design of the vinyl record, sleeve, inner sleeve, label and\u00A08\u00A0pages booklet for the music band (30\u00A0x\u00A030\u00A0cm)',
@@ -250,7 +251,7 @@ var PROJECTS = [
   { num: '06', name: 'Shero by EllesVMH',
     caption: 'UI design for desktop and mobile for the LVMH Group\u2019s new gender equality program platform',
     images: ['img/LV-01.png', 'img/LV-02.png', 'img/LV-03.png'] },
-  { num: '07', name: 'Vertical geography publication',
+  { num: '07', name: '*Vertical geography* publication',
     caption: 'Writing, graphic design, printing and binding of\u00A0personal master\u2019s thesis publication (12\u00A0x\u00A018\u00A0cm)',
     images: ['img/THE-00.png', 'img/THE-01.png', 'img/THE-02.png', 'img/THE-03.png', 'img/THE-04.png'] },
   { num: '08', name: '*Hybrids tactics* research',
@@ -276,8 +277,10 @@ var PROJECTS = [
 var stage = document.getElementById('stage');
 var backdrop = document.getElementById('backdrop');
 var panel = document.getElementById('panel');
+var topbarTitle = document.getElementById('topbar-title');
+var skipBtn = document.getElementById('skip-btn');
 
-var items = PROJECTS.map(function (p, idx) {
+var items = PROJECTS.map(function (p) {
   var el = document.createElement('div');
   el.className = 'item';
   el.innerHTML =
@@ -290,33 +293,31 @@ var items = PROJECTS.map(function (p, idx) {
 
 var n = items.length;
 
-
 var mq = window.matchMedia('(max-width: 1024px)');
 var mqPhone = window.matchMedia('(max-width: 700px)');
 var vert = mq.matches;
 
 var LERP = 0.08;
-var WHEEL_SENS = 1 / 480;  
-var IDLE_SNAP = 220;        
-var TOUCH_SENS = 0.004;    
+var WHEEL_SENS = 1 / 480;
+var IDLE_SNAP = 220;
+var TOUCH_SENS = 0.004;
 
 var GAP = 0.02;
-var GAP_PHONE = 0.10;
+var GAP_PHONE = 0.04;
 
 var SCALE_0 = 1;
 var SCALE_1 = 0.7;
 var SCALE_2 = 0.4;
 
-var pos = 0;    
-var target = 0;   
-var itemSize = 0; 
-var off1 = 0;    
-var off2 = 0;     
+var pos = 0;
+var target = 0;
+var itemSize = 0;
+var off1 = 0;
+var off2 = 0;
 var isOpen = false;
 var touch = null;
 var idleTimer = null;
 var lastFrame = null;
-
 
 function measure() {
   vert = mq.matches;
@@ -365,10 +366,15 @@ function loop(now) {
   if (lastFrame === null) lastFrame = now;
   var dt = now - lastFrame;
   lastFrame = now;
-  var k = 1 - Math.pow(1 - LERP, dt / 16.667);  
+  var k = 1 - Math.pow(1 - LERP, dt / 16.667);
   pos += (target - pos) * k;
   layout();
   requestAnimationFrame(loop);
+}
+
+function snapSoon() {
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(function () { target = Math.round(target); }, IDLE_SNAP);
 }
 
 window.addEventListener('wheel', function (e) {
@@ -378,9 +384,7 @@ window.addEventListener('wheel', function (e) {
 
   var px = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
   target += px * WHEEL_SENS;
-
-  clearTimeout(idleTimer);
-  idleTimer = setTimeout(function () { target = Math.round(target); }, IDLE_SNAP);
+  snapSoon();
 }, { passive: false });
 
 window.addEventListener('touchstart', function (e) {
@@ -388,17 +392,20 @@ window.addEventListener('touchstart', function (e) {
   clearTimeout(idleTimer);
   touch = { x: e.touches[0].clientX, y: e.touches[0].clientY, startPos: pos };
 }, { passive: true });
+
 window.addEventListener('touchmove', function (e) {
   if (isOpen || !touch) return;
   var d = vert
-    ? (touch.y - e.touches[0].clientY)  
-    : (touch.x - e.touches[0].clientX);  
+    ? (touch.y - e.touches[0].clientY)
+    : (touch.x - e.touches[0].clientX);
   target = touch.startPos + d * TOUCH_SENS;
 }, { passive: true });
+
 window.addEventListener('touchend', function () {
   if (touch) target = Math.round(target);
   touch = null;
 }, { passive: true });
+
 window.addEventListener('touchcancel', function () { touch = null; }, { passive: true });
 
 window.addEventListener('keydown', function (e) {
@@ -423,13 +430,14 @@ stage.addEventListener('click', function (e) {
 });
 
 function sizePanel(p) {
-  var ZOOM = 1;                       
   var probe = new Image();
   probe.onload = function () {
-    var w = probe.naturalWidth * ZOOM;
-    w = Math.min(w, window.innerWidth * 0.9);   
-    w = Math.max(w, 260);                       
-    panel.style.width = Math.round(w) + 'px';
+    var ratio = probe.naturalWidth / probe.naturalHeight;
+    var h = panel.clientHeight;
+    var w = Math.round((h * ratio) * 0.95);
+    w = Math.min(w, window.innerWidth * 0.9);
+    w = Math.max(w, 220);
+    panel.style.width = w + 'px';
   };
   probe.src = p.images[0];
 }
@@ -442,15 +450,12 @@ function openPanel(p) {
     im.alt = '';
     panel.appendChild(im);
   });
-  sizePanel(p);              
+  sizePanel(p);
   panel.scrollTop = 0;
   backdrop.classList.add('open');
   panel.classList.add('open');
   isOpen = true;
 }
-
-backdrop.addEventListener('click', closePanel);
-panel.addEventListener('click', function (e) { e.stopPropagation(); });
 
 function closePanel() {
   backdrop.classList.remove('open');
@@ -458,17 +463,18 @@ function closePanel() {
   isOpen = false;
 }
 
+backdrop.addEventListener('click', closePanel);
+panel.addEventListener('click', function (e) { e.stopPropagation(); });
 
 function goToProject(i) {
   if (isOpen) closePanel();
   clearTimeout(idleTimer);
   var cur = Math.round(target);
-  target = cur + wrap(i - cur);   
+  target = cur + wrap(i - cur);
 }
 
-document.getElementById('skip-btn').addEventListener('click', function () { goToProject(0); });
-document.getElementById('topbar-title').addEventListener('click', function () { goToProject(0); });
-
+skipBtn.addEventListener('click', function () { goToProject(0); });
+topbarTitle.addEventListener('click', function () { goToProject(0); });
 
 function bindOverlay(btnId, ovId) {
   var btn = document.getElementById(btnId);
@@ -477,17 +483,18 @@ function bindOverlay(btnId, ovId) {
     e.stopPropagation();
     var open = ov.classList.toggle('is-open');
     btn.setAttribute('aria-expanded', open);
+    backdrop.classList.toggle('open', open);
   });
   document.addEventListener('click', function (e) {
     if (ov.classList.contains('is-open') && !ov.contains(e.target) && e.target !== btn) {
       ov.classList.remove('is-open');
       btn.setAttribute('aria-expanded', 'false');
+      backdrop.classList.remove('open');
     }
   });
 }
 bindOverlay('about-btn', 'overlay-about');
 bindOverlay('credits-btn', 'overlay-credits');
-
 
 document.addEventListener('dragstart', function (e) {
   if (e.target.tagName === 'IMG') e.preventDefault();
@@ -498,7 +505,7 @@ document.addEventListener('contextmenu', function (e) {
 
 window.addEventListener('resize', measure);
 if (mq.addEventListener) mq.addEventListener('change', measure);
-else if (mq.addListener) mq.addListener(measure);   
+else if (mq.addListener) mq.addListener(measure);
 if (mqPhone.addEventListener) mqPhone.addEventListener('change', measure);
 else if (mqPhone.addListener) mqPhone.addListener(measure);
 
