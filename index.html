@@ -160,6 +160,23 @@ body {
 }
 .panel img { display: block; width: 100%; }
 
+.scroll-hint {
+  position: fixed;
+  z-index: 46;
+  left: 50%;
+  top: calc(50% + min(40vh, 360px) + 12px);
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: var(--ls);
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+.scroll-hint.open { opacity: 1; }
+
+
 /* TABLETTE + MOBILE (<= 1024px) */
 @media (max-width: 1024px) {
   :root { --frame-w: 56vw; }
@@ -170,7 +187,12 @@ body {
   }
 
   .panel { width: 62vw; height: 66vh; }
+
+    .scroll-hint { top: calc(50% + 33vh + 12px); }
+
 }
+
+
 
 /* MOBILE (<= 700px) */
 @media (max-width: 700px) {
@@ -192,6 +214,9 @@ body {
 
   .t-desktop { display: none; }
   .t-mobile  { display: inline; }
+
+  .scroll-hint { top: calc(50% + 26vh + 12px); }
+
 }
 </style>
 </head>
@@ -231,6 +256,8 @@ body {
 
 <div class="backdrop" id="backdrop"></div>
 <div class="panel" id="panel"></div>
+
+<div class="scroll-hint" id="scroll-hint">SCROLL DOWN ↓</div>
 
 <script>
 var PROJECTS = [
@@ -303,8 +330,8 @@ var WHEEL_SENS = 1 / 480;
 var IDLE_SNAP = 220;
 var TOUCH_SENS = 0.004;
 
-var GAP = 0.02;
-var GAP_PHONE = 0.04;
+var GAP = 0.03;
+var GAP_PHONE = 0.05;
 
 var SCALE_0 = 1;
 var SCALE_1 = 0.7;
@@ -353,7 +380,10 @@ function layout() {
     if (abs <= 1) scale = SCALE_0 + abs * (SCALE_1 - SCALE_0);
     else scale = SCALE_1 + (Math.min(abs, 2) - 1) * (SCALE_2 - SCALE_1);
 
-    var opacity = abs < 0.5 ? 1 : Math.max(.55, 1 - abs * .15);
+        var opacity = abs < 0.5 ? 1 : Math.max(.55, 1 - abs * .15);
+    var bright = abs < 0.5 ? 1 : Math.max(0.4, 1 - abs * 0.3);
+    var media = item.querySelector('.item-media');
+    if (media) media.style.filter = 'brightness(' + bright.toFixed(2) + ')';
 
     item.style.transform = vert
       ? 'translate(-50%, -50%) translateY(' + (Math.sign(off) * offsetFor(abs)).toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')'
@@ -455,12 +485,14 @@ function openPanel(p) {
   panel.scrollTop = 0;
   backdrop.classList.add('open');
   panel.classList.add('open');
+  document.getElementById('scroll-hint').classList.add('open');
   isOpen = true;
 }
 
 function closePanel() {
   backdrop.classList.remove('open');
   panel.classList.remove('open');
+  document.getElementById('scroll-hint').classList.remove('open');
   isOpen = false;
 }
 
